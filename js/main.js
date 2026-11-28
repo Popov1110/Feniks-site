@@ -1,10 +1,7 @@
-// js/main.js
 document.addEventListener('DOMContentLoaded', () => {
-    // Проверяем, принял ли пользователь куки
+    // ===== 1. БАННЕР COOKIE =====
     const isCookieAccepted = localStorage.getItem('cookieAccepted');
-
     if (!isCookieAccepted) {
-        // HTML-структура баннера
         const bannerHTML = `
             <div class="cookie-banner" id="cookieBanner">
                 <div class="cookie-text">
@@ -15,23 +12,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
-
-        // Вставляем баннер в конец body
         document.body.insertAdjacentHTML('beforeend', bannerHTML);
-
-        // Обработчик нажатия на кнопку
+        
         document.getElementById('acceptCookies').addEventListener('click', () => {
-            // Сохраняем согласие в localStorage
             localStorage.setItem('cookieAccepted', 'true');
-            
-            // Плавно скрываем баннер
             const banner = document.getElementById('cookieBanner');
             banner.classList.add('hide');
-            
-            // Удаляем элемент из DOM через 300мс (после анимации)
-            setTimeout(() => {
-                banner.remove();
-            }, 300);
+            setTimeout(() => banner.remove(), 300);
+        });
+    }
+
+    // ===== 2. МОБИЛЬНОЕ МЕНЮ (БУРГЕР) =====
+    const burgerMenu = document.getElementById('burgerMenu');
+    const navLinks = document.getElementById('navLinks');
+
+    if (burgerMenu && navLinks) {
+        burgerMenu.addEventListener('click', () => {
+            // Переключаем класс active у кнопки и у меню
+            burgerMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Закрываем меню при клике на любую ссылку
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
         });
     }
 });

@@ -714,3 +714,11 @@ footer .footer-contacts { font-size: 1.5rem; font-weight: 700; margin: 20px 0; }
         pointer-events: auto !important;
     }
 }
+
+/* Показываем кнопку внутри баннера Cookie, даже на мобильных */
+@media (max-width: 768px) {
+    .cookie-banner .cta-button {
+        display: inline-block !important;
+        width: 100%;
+    }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Феникс Плюс — Современные упаковочные решения</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+    	<a href="index.html" class="logo">
+        	<img src="img/logo-feniks.png" alt="Феникс Плюс">
+        	<span>ФЕНИКС ПЛЮС</span>
+    	</a>
+    	<ul class="nav-links">
+        	<li><a href="about.html">О компании</a></li>
+        	<li><a href="production.html">Производство</a></li>
+        	<li><a href="products.html">Продукция</a></li>
+        	<li><a href="delivery.html">Доставка и оплата</a></li>
+        	<li><a href="contacts.html">Контакты</a></li>
+    	</ul>
+    	<a href="tel:+79091591395" class="cta-button">Заказать звонок</a>
+	</nav>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Упаковка, которой<br><span>доверяют лидеры</span></h1>
+            <p>Производство и продажа сертифицированных упаковочных материалов в Москве с 2007 года. Бесплатная погрузка и доставка по области.</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="cta-button">Смотреть каталог</a>
+                <a href="contacts.html" class="btn-secondary">Связаться с нами</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <h2 class="section-title">Почему выбирают <span>нас</span></h2>
+        <div class="bento-grid bento-grid--compact">
+            
+            <div class="bento-item bento-wide">
+                <div>
+                    <div class="bento-icon">📦</div>
+                    <h3>Любые объемы</h3>
+                    <p>Все виды продукции всегда в наличии на складе. Оперативная отгрузка от 1 рулона до фур.</p>
+                </div>
+            </div>
+
+            <div class="bento-item">
+                <div>
+                    <div class="bento-icon">🚚</div>
+                    <h3>Бесплатная доставка</h3>
+                    <p>Осуществляем доставку в любую точку города и области. Поможем с погрузкой.</p>
+                </div>
+            </div>
+
+            <div class="bento-item bento-accent">
+                <div>
+                    <div class="bento-icon">🛡️</div>
+                    <h3>Гарантия качества</h3>
+                    <p>Вся продукция проходит строжайший контроль и сертификацию.</p>
+                </div>
+            </div>
+
+            <div class="bento-item">
+                <div>
+                    <div class="bento-icon">⭐</div>
+                    <h3>Опыт с 2007 года</h3>
+                    <p>Зарекомендовали себя как надежный партнер и один из лидеров рынка упаковочных изделий.</p>
+                </div>
+            </div>
+
+            <div class="bento-item">
+                <div>
+                    <div class="bento-icon">🤝</div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Изготовление брендированных лент и упаковки под ваши задачи.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h2>Готовы к сотрудничеству?</h2>
+        <p style="margin: 20px 0; opacity: 0.8;">Мы работаем 24/7 и ждем ваших заказов</p>
+        <div class="footer-contacts"><a href="tel:+74951420755">+7 (495) 142-07-55</a></div>
+        <p style="opacity: 0.6; font-size: 0.9rem;">
+            &copy; ООО «Феникс Плюс» © 2007 Все права защищены. Любая информация, представленная на данном сайте, носит исключительно информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями статьи 437 Гражданского кодекса РФ.<br>
+            <a href="privacy.html" style="color: var(--accent); text-decoration: none; margin-top: 10px; display: inline-block;">Политика обработки персональных данных</a>
+        </p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.bento-item, .product-card').forEach(el => {
+            el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+    
+	<script src="js/main.js"></script>
+</body>
+</html>

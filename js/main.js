@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
     // ===== 1. БАННЕР COOKIE =====
     const isCookieAccepted = localStorage.getItem('cookieAccepted');
     if (!isCookieAccepted) {
         const bannerHTML = `
             <div class="cookie-banner" id="cookieBanner">
                 <div class="cookie-text">
-                    <p>Мы используем файлы cookie, чтобы улучшить работу сайта и сделать его удобнее для вас. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a>.</p>
+                    <p>Мы используем файлы cookie, чтобы улучшить работу сайта. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a>.</p>
                 </div>
                 <div class="cookie-actions">
                     <button class="cta-button" id="acceptCookies">Принять и закрыть</button>
@@ -28,12 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (burgerMenu && navLinks) {
         burgerMenu.addEventListener('click', () => {
-            // Переключаем класс active у кнопки и у меню
             burgerMenu.classList.toggle('active');
             navLinks.classList.toggle('active');
         });
 
-        // Закрываем меню при клике на любую ссылку
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 burgerMenu.classList.remove('active');
@@ -41,4 +40,21 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // ===== 3. АНИМАЦИЯ ПОЯВЛЕНИЯ ЭЛЕМЕНТОВ =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.bento-item, .product-card, .contact-form').forEach(el => {
+        el.style.opacity = '0'; 
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+        observer.observe(el);
+    });
 });
